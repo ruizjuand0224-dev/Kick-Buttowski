@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KICK BUDOWSKI | ruizjuand0224-dev</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Press Start 2P',monospace}
+  body{background:#FFD500;color:#111;min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(45deg,transparent 0 40px,rgba(0,0,0,.06) 40px 80px);pointer-events:none}
+  #mute{position:fixed;top:18px;right:18px;z-index:10;background:#111;color:#FFD500;border:3px solid #fff;padding:12px 14px;cursor:pointer;font-size:18px;box-shadow:5px 5px 0 #000}
+  .game{background:#111;color:#fff;border:6px solid #fff;box-shadow:12px 12px 0 #000, 0 0 0 6px #111;width:min(920px,94vw);padding:28px;position:relative}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#FFD500}
+  h1{font-size:clamp(22px,5vw,44px);line-height:1.2;margin:22px 0 6px;color:#FFD500;text-shadow:4px 4px 0 #E91E63}
+  h1 span{color:#fff;text-shadow:4px 4px 0 #111, 6px 6px 0 #E91E63}
+  .subtitle{font-size:10px;color:#00E5FF;margin-bottom:22px;line-height:1.8}
+  .menu{display:flex;flex-direction:column;gap:12px}
+  .opt{background:#222;border:3px solid #444;color:#fff;padding:18px;text-align:left;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;align-items:center;transition:.1s}
+  .opt:hover,.opt.active{background:#FFD500;color:#111;border-color:#111;transform:translateX(8px)}
+  .opt small{font-size:9px}
+  .panel{display:none;margin-top:18px;background:#fff;color:#111;padding:18px;border:4px solid #FFD500;line-height:1.9;font-size:11px}
+  .panel.show{display:block;animation:pop .2s}
+  @keyframes pop{from{transform:scale(.95)}to{transform:scale(1)}}
+  .tag{display:inline-block;background:#111;color:#FFD500;padding:6px 8px;margin:4px 4px 0 0;font-size:9px}
+  .kick{font-size:38px}
+  footer{margin-top:18px;font-size:8px;display:flex;justify-content:space-between;color:#aaa}
+  @media(max-width:600px){.kick{display:none}}
+</style>
+</head>
+<body>
+
+<button id="mute" title="Mutear música">🔊 MUSIC: ON</button>
+
+<div class="game">
+  <div class="top"><span>PLAYER 1: RUIZJUAND0224-DEV</span><span>LVL 99 ★</span></div>
+  <h1>KICK <span>BUDOWSKI</span> <span class="kick">🛹</span></h1>
+  <p class="subtitle">> INSERT COIN...<br>> EL CHICO QUE NO LE TEME A NINGUNA RAMPA. DEV EN ENTRENAMIENTO.</p>
+
+  <div class="menu">
+    <button class="opt" data-panel="proyectos">▶ PROYECTOS <small>ENTER →</small></button>
+    <button class="opt" data-panel="habilidades">▶ HABILIDADES <small>ENTER →</small></button>
+    <button class="opt" data-panel="about">▶ ABOUT ME <small>ENTER →</small></button>
+  </div>
+
+  <div id="proyectos" class="panel">
+    <b>🛹 MIS PROYECTOS</b><br><br>
+        - 🚀 <b>starter_template_web_github</b> - Mi base para webs estilo juego<br>
+        - 🎮 Próximamente: Mi portafolio interactivo<br>
+        - 💡 Idea en mente: Clon de Kick Buttowski en JS<br><br>
+    👉 <a href="https://github.com/ruizjuand0224-dev?tab=repositories" target="_blank">Ver todos mis repos en GitHub</a>
+  </div>
+
+  <div id="habilidades" class="panel">
+    <b>⚡ HABILIDADES</b><br><br>
+    <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JAVASCRIPT</span><span class="tag">GIT</span><span class="tag">GITHUB</span><span class="tag">PYTHON</span><br><br>
+    HP: ██████████ 80%<br>
+    CREATIVIDAD: ████████████ 100%<br>
+    MIEDO A LAS RAMPAS: 0%
+  </div>
+
+  <div id="about" class="panel">
+    <b>😎 ABOUT ME</b><br><br>
+    Soy Juan Ruiz, dev de Girardot, Colombia.<br>
+    Me gusta el código, el anime y los retos imposibles tipo Kick.<br>
+    Si es una rampa muy alta, igual me lanzo.<br><br>
+    📍 Girardot, Colombia<br>
+    🎯 Meta: Ser full-stack y hacer juegos web
+  </div>
+
+  <footer><span>© 2026 KICK DEV</span><span>USA ↑ ↓ + ENTER PARA JUGAR</span></footer>
+</div>
+
+<script>
+  // --- SONIDOS CON WEB AUDIO, SIN ARCHIVOS ---
+  let audioCtx, musicOn = true, musicTimer;
+  function beep(freq, dur=0.08, type='square', vol=0.08){
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type=type; o.frequency.value=freq;
+    g.gain.value=vol; o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+dur);
+  }
+  function hoverSound(){ beep(600,0.06,'square',0.05); setTimeout(()=>beep(900,0.06,'square',0.05),60); }
+  function clickSound(){ beep(400,0.08,'sawtooth',0.08); setTimeout(()=>beep(800,0.12,'square',0.08),80); }
+
+  // Música chiptune en loop
+  const notes = [523,659,784,659, 587,659,784,1046, 784,659,587,523];
+  let ni=0;
+  function startMusic(){
+    stopMusic();
+    musicTimer = setInterval(()=>{
+      if(musicOn) beep(notes[ni % notes.length],0.12,'triangle',0.04);
+      ni++;
+    },180);
+  }
+  function stopMusic(){ clearInterval(musicTimer); }
+
+  document.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('mouseenter', hoverSound);
+    btn.addEventListener('click', ()=>{
+      clickSound();
+      const id = btn.dataset.panel;
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+      document.getElementById(id).classList.add('show');
+    });
+  });
+
+  const muteBtn = document.getElementById('mute');
+  muteBtn.addEventListener('click', ()=>{
+    musicOn = !musicOn;
+    muteBtn.textContent = musicOn ? '🔊 MUSIC: ON' : '🔇 MUSIC: OFF';
+    if(musicOn) startMusic(); else stopMusic();
+    beep(300,0.1);
+  });
+
+  // Inicia música al primer click (los navegadores lo exigen)
+  document.body.addEventListener('click', ()=>{ if(!musicTimer) startMusic(); }, {once:true});
+</script>
+</body>
+</html>
