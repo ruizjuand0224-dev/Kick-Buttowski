@@ -9,15 +9,15 @@
   *{margin:0;padding:0;box-sizing:border-box}
   body{
     min-height:100vh;
-    /* IMAGEN DE FONDO ANIME HIPERREALISTA */
-    background: url('https://images.unsplash.com/photo-1541562232579-512a21360020?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat fixed;
+    /* IMAGEN DE FONDO: assets/fondo.jpg (si no existe, se ve el color de respaldo) */
+    background: url('assets/fondo.jpg') center/cover no-repeat fixed, #0a0019;
     font-family:'Press Start 2P',monospace;
     display:flex;align-items:center;justify-content:center;padding:20px;
   }
   body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(255,0,102,.35),rgba(0,229,255,.35));z-index:0}
   #mute{position:fixed;top:18px;right:18px;z-index:20;background:#FF0066;color:#fff;border:3px solid #fff;padding:12px 14px;cursor:pointer;font-size:14px;box-shadow:0 0 20px #FF0066}
   .game{position:relative;z-index:1;width:min(980px,96vw);background:rgba(10,0,25,.85);backdrop-filter:blur(8px);border:4px solid #FFD500;border-radius:20px;overflow:hidden;box-shadow:0 0 40px #FF0066,0 0 80px #00E5FF}
-  .hero{height:280px;position:relative;overflow:hidden}
+  .hero{height:280px;position:relative;overflow:hidden;background:linear-gradient(135deg,#FF0066,#1a0033 60%,#00E5FF)}
   .hero img{width:100%;height:100%;object-fit:cover}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(10,0,25,.95) 95%)}
   .hero-text{position:absolute;bottom:12px;left:20px;right:20px;z-index:2;color:#fff}
@@ -27,8 +27,9 @@
   .menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
   .card{background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s;border:3px solid transparent}
   .card:hover{transform:translateY(-8px) scale(1.03);border-color:#FFD500;box-shadow:0 0 25px #FFD500}
+  .card .thumb{height:130px;background:linear-gradient(135deg,#1a0033,#FF0066)}
   .card img{width:100%;height:130px;object-fit:cover;display:block}
-  .card div{padding:12px;text-align:center}
+  .card div.label{padding:12px;text-align:center}
   .card b{font-size:11px}
   .card span{font-size:8px;color:#666;display:block;margin-top:6px}
   .panel{display:none;margin-top:16px;background:#fff;border-radius:14px;padding:18px;font-family:Arial,sans-serif;line-height:1.7}
@@ -42,25 +43,25 @@
 <button id="mute">🔊 MUSIC: ON</button>
 <div class="game">
   <div class="hero">
-    <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1200&auto=format&fit=crop" alt="Anime">
+    <img src="assets/hero.jpg" alt="Kick Buttowski" onerror="this.style.display='none'">
     <div class="hero-text">
       <h1>KICK<br>BUTTOWSKI</h1>
-      <p>> PLAYER 1: JUAN RUIZ - LVL 99<br>> GIRARDOT, COLOMBIA - NO LE TEME A NINGUNA RAMPA</p>
+      <p>&gt; PLAYER 1: JUAN RUIZ - LVL 99<br>&gt; GIRARDOT, COLOMBIA - NO LE TEME A NINGUNA RAMPA</p>
     </div>
   </div>
   <div class="content">
     <div class="menu">
       <div class="card" data-panel="proyectos">
-        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop" alt="Proyectos">
-        <div><b>🛹 PROYECTOS</b><span>CLICK PARA VER →</span></div>
+        <div class="thumb"><img src="assets/proyectos.jpg" alt="Proyectos" onerror="this.style.display='none'"></div>
+        <div class="label"><b>🛹 PROYECTOS</b><span>CLICK PARA VER →</span></div>
       </div>
       <div class="card" data-panel="habilidades">
-        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop" alt="Skills">
-        <div><b>⚡ HABILIDADES</b><span>MIS PODERES →</span></div>
+        <div class="thumb"><img src="assets/habilidades.jpg" alt="Habilidades" onerror="this.style.display='none'"></div>
+        <div class="label"><b>⚡ HABILIDADES</b><span>MIS PODERES →</span></div>
       </div>
       <div class="card" data-panel="about">
-        <img src="https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?q=80&w=800&auto=format&fit=crop" alt="About">
-        <div><b>😎 ABOUT ME</b><span>¿QUIÉN SOY? →</span></div>
+        <div class="thumb"><img src="assets/about.jpg" alt="About me" onerror="this.style.display='none'"></div>
+        <div class="label"><b>😎 ABOUT ME</b><span>¿QUIÉN SOY? →</span></div>
       </div>
     </div>
 
