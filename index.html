@@ -3,119 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KICK BUDOWSKI | ruizjuand0224-dev</title>
+<title>KICK BUDOWSKI | JUAN RUIZ</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Press Start 2P',monospace}
-  body{background:#FFD500;color:#111;min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
-  body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(45deg,transparent 0 40px,rgba(0,0,0,.06) 40px 80px);pointer-events:none}
-  #mute{position:fixed;top:18px;right:18px;z-index:10;background:#111;color:#FFD500;border:3px solid #fff;padding:12px 14px;cursor:pointer;font-size:18px;box-shadow:5px 5px 0 #000}
-  .game{background:#111;color:#fff;border:6px solid #fff;box-shadow:12px 12px 0 #000, 0 0 0 6px #111;width:min(920px,94vw);padding:28px;position:relative}
-  .top{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#FFD500}
-  h1{font-size:clamp(22px,5vw,44px);line-height:1.2;margin:22px 0 6px;color:#FFD500;text-shadow:4px 4px 0 #E91E63}
-  h1 span{color:#fff;text-shadow:4px 4px 0 #111, 6px 6px 0 #E91E63}
-  .subtitle{font-size:10px;color:#00E5FF;margin-bottom:22px;line-height:1.8}
-  .menu{display:flex;flex-direction:column;gap:12px}
-  .opt{background:#222;border:3px solid #444;color:#fff;padding:18px;text-align:left;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;align-items:center;transition:.1s}
-  .opt:hover,.opt.active{background:#FFD500;color:#111;border-color:#111;transform:translateX(8px)}
-  .opt small{font-size:9px}
-  .panel{display:none;margin-top:18px;background:#fff;color:#111;padding:18px;border:4px solid #FFD500;line-height:1.9;font-size:11px}
-  .panel.show{display:block;animation:pop .2s}
-  @keyframes pop{from{transform:scale(.95)}to{transform:scale(1)}}
-  .tag{display:inline-block;background:#111;color:#FFD500;padding:6px 8px;margin:4px 4px 0 0;font-size:9px}
-  .kick{font-size:38px}
-  footer{margin-top:18px;font-size:8px;display:flex;justify-content:space-between;color:#aaa}
-  @media(max-width:600px){.kick{display:none}}
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Bungee&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    min-height:100vh;
+    /* IMAGEN DE FONDO ANIME HIPERREALISTA */
+    background: url('https://images.unsplash.com/photo-1541562232579-512a21360020?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat fixed;
+    font-family:'Press Start 2P',monospace;
+    display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(255,0,102,.35),rgba(0,229,255,.35));z-index:0}
+  #mute{position:fixed;top:18px;right:18px;z-index:20;background:#FF0066;color:#fff;border:3px solid #fff;padding:12px 14px;cursor:pointer;font-size:14px;box-shadow:0 0 20px #FF0066}
+  .game{position:relative;z-index:1;width:min(980px,96vw);background:rgba(10,0,25,.85);backdrop-filter:blur(8px);border:4px solid #FFD500;border-radius:20px;overflow:hidden;box-shadow:0 0 40px #FF0066,0 0 80px #00E5FF}
+  .hero{height:280px;position:relative;overflow:hidden}
+  .hero img{width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(10,0,25,.95) 95%)}
+  .hero-text{position:absolute;bottom:12px;left:20px;right:20px;z-index:2;color:#fff}
+  .hero-text h1{font-family:'Bungee',cursive;font-size:clamp(28px,6vw,52px);line-height:.9;color:#FFD500;text-shadow:4px 4px 0 #FF0066, 8px 8px 0 #000}
+  .hero-text p{font-size:9px;margin-top:10px;line-height:1.8;color:#00E5FF}
+  .content{padding:22px}
+  .menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .card{background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s;border:3px solid transparent}
+  .card:hover{transform:translateY(-8px) scale(1.03);border-color:#FFD500;box-shadow:0 0 25px #FFD500}
+  .card img{width:100%;height:130px;object-fit:cover;display:block}
+  .card div{padding:12px;text-align:center}
+  .card b{font-size:11px}
+  .card span{font-size:8px;color:#666;display:block;margin-top:6px}
+  .panel{display:none;margin-top:16px;background:#fff;border-radius:14px;padding:18px;font-family:Arial,sans-serif;line-height:1.7}
+  .panel.show{display:block}
+  .tag{display:inline-block;background:#111;color:#FFD500;padding:6px 8px;margin:3px;border-radius:20px;font-size:11px;font-weight:bold}
+  footer{padding:0 22px 18px;display:flex;justify-content:space-between;color:#aaa;font-size:8px}
+  @media(max-width:700px){.menu{grid-template-columns:1fr}.hero{height:200px}}
 </style>
 </head>
 <body>
-
-<button id="mute" title="Mutear música">🔊 MUSIC: ON</button>
-
+<button id="mute">🔊 MUSIC: ON</button>
 <div class="game">
-  <div class="top"><span>PLAYER 1: RUIZJUAND0224-DEV</span><span>LVL 99 ★</span></div>
-  <h1>KICK <span>BUDOWSKI</span> <span class="kick">🛹</span></h1>
-  <p class="subtitle">> INSERT COIN...<br>> EL CHICO QUE NO LE TEME A NINGUNA RAMPA. DEV EN ENTRENAMIENTO.</p>
-
-  <div class="menu">
-    <button class="opt" data-panel="proyectos">▶ PROYECTOS <small>ENTER →</small></button>
-    <button class="opt" data-panel="habilidades">▶ HABILIDADES <small>ENTER →</small></button>
-    <button class="opt" data-panel="about">▶ ABOUT ME <small>ENTER →</small></button>
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1200&auto=format&fit=crop" alt="Anime">
+    <div class="hero-text">
+      <h1>KICK<br>BUDOWSKI</h1>
+      <p>> PLAYER 1: JUAN RUIZ - LVL 99<br>> GIRARDOT, COLOMBIA - NO LE TEME A NINGUNA RAMPA</p>
+    </div>
   </div>
+  <div class="content">
+    <div class="menu">
+      <div class="card" data-panel="proyectos">
+        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop" alt="Proyectos">
+        <div><b>🛹 PROYECTOS</b><span>CLICK PARA VER →</span></div>
+      </div>
+      <div class="card" data-panel="habilidades">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop" alt="Skills">
+        <div><b>⚡ HABILIDADES</b><span>MIS PODERES →</span></div>
+      </div>
+      <div class="card" data-panel="about">
+        <img src="https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?q=80&w=800&auto=format&fit=crop" alt="About">
+        <div><b>😎 ABOUT ME</b><span>¿QUIÉN SOY? →</span></div>
+      </div>
+    </div>
 
-  <div id="proyectos" class="panel">
-    <b>🛹 MIS PROYECTOS</b><br><br>
-        - 🚀 <b>starter_template_web_github</b> - Mi base para webs estilo juego<br>
-        - 🎮 Próximamente: Mi portafolio interactivo<br>
-        - 💡 Idea en mente: Clon de Kick Buttowski en JS<br><br>
-    👉 <a href="https://github.com/ruizjuand0224-dev?tab=repositories" target="_blank">Ver todos mis repos en GitHub</a>
+    <div id="proyectos" class="panel">
+      <h2>🛹 Mis Proyectos</h2><br>
+      🚀 <b>Kick-Buttowski</b> - Esta página estilo juego<br>
+      🎮 <b>starter_template_web_github</b> - Mi base para webs<br>
+      💡 <b>Próxima misión:</b> Juego web de Kick en JS<br><br>
+      <a href="https://github.com/ruizjuand0224-dev?tab=repositories" target="_blank">Ver todos mis repos →</a>
+    </div>
+    <div id="habilidades" class="panel">
+      <h2>⚡ Habilidades</h2><br>
+      <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JAVASCRIPT</span><span class="tag">PYTHON</span><span class="tag">GIT</span><span class="tag">GITHUB</span><br><br>
+      HP: ██████████ 80%<br>CREATIVIDAD: ████████████ 100%
+    </div>
+    <div id="about" class="panel">
+      <h2>😎 About Me</h2><br>
+      Soy Juan Ruiz, dev de Girardot. Me gusta el código, el anime y los retos imposibles tipo Kick.<br><br>
+      📍 Girardot, Colombia<br>🎯 Meta: Ser full-stack y hacer juegos web
+    </div>
   </div>
-
-  <div id="habilidades" class="panel">
-    <b>⚡ HABILIDADES</b><br><br>
-    <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JAVASCRIPT</span><span class="tag">GIT</span><span class="tag">GITHUB</span><span class="tag">PYTHON</span><br><br>
-    HP: ██████████ 80%<br>
-    CREATIVIDAD: ████████████ 100%<br>
-    MIEDO A LAS RAMPAS: 0%
-  </div>
-
-  <div id="about" class="panel">
-    <b>😎 ABOUT ME</b><br><br>
-    Soy Juan Ruiz, dev de Girardot, Colombia.<br>
-    Me gusta el código, el anime y los retos imposibles tipo Kick.<br>
-    Si es una rampa muy alta, igual me lanzo.<br><br>
-    📍 Girardot, Colombia<br>
-    🎯 Meta: Ser full-stack y hacer juegos web
-  </div>
-
-  <footer><span>© 2026 KICK DEV</span><span>USA ↑ ↓ + ENTER PARA JUGAR</span></footer>
+  <footer><span>© 2026 KICK DEV</span><span>USA CLICK PARA JUGAR</span></footer>
 </div>
-
 <script>
-  // --- SONIDOS CON WEB AUDIO, SIN ARCHIVOS ---
-  let audioCtx, musicOn = true, musicTimer;
-  function beep(freq, dur=0.08, type='square', vol=0.08){
-    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type=type; o.frequency.value=freq;
-    g.gain.value=vol; o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime+dur);
-  }
-  function hoverSound(){ beep(600,0.06,'square',0.05); setTimeout(()=>beep(900,0.06,'square',0.05),60); }
-  function clickSound(){ beep(400,0.08,'sawtooth',0.08); setTimeout(()=>beep(800,0.12,'square',0.08),80); }
-
-  // Música chiptune en loop
-  const notes = [523,659,784,659, 587,659,784,1046, 784,659,587,523];
-  let ni=0;
-  function startMusic(){
-    stopMusic();
-    musicTimer = setInterval(()=>{
-      if(musicOn) beep(notes[ni % notes.length],0.12,'triangle',0.04);
-      ni++;
-    },180);
-  }
-  function stopMusic(){ clearInterval(musicTimer); }
-
-  document.querySelectorAll('.opt').forEach(btn=>{
-    btn.addEventListener('mouseenter', hoverSound);
-    btn.addEventListener('click', ()=>{
-      clickSound();
-      const id = btn.dataset.panel;
-      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
-      document.getElementById(id).classList.add('show');
-    });
-  });
-
-  const muteBtn = document.getElementById('mute');
-  muteBtn.addEventListener('click', ()=>{
-    musicOn = !musicOn;
-    muteBtn.textContent = musicOn ? '🔊 MUSIC: ON' : '🔇 MUSIC: OFF';
-    if(musicOn) startMusic(); else stopMusic();
-    beep(300,0.1);
-  });
-
-  // Inicia música al primer click (los navegadores lo exigen)
-  document.body.addEventListener('click', ()=>{ if(!musicTimer) startMusic(); }, {once:true});
+  let audioCtx, musicOn=true, musicTimer;
+  function beep(f,d=0.08,t='square',v=0.05){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d); }
+  function hover(){ beep(600,.06); setTimeout(()=>beep(900,.06),60); }
+  const notes=[523,659,784,659,587,659,784,1046]; let ni=0;
+  function startMusic(){ clearInterval(musicTimer); musicTimer=setInterval(()=>{ if(musicOn) beep(notes[ni%notes.length],.12,'triangle',.04); ni++; },180); }
+  document.querySelectorAll('.card').forEach(c=>{ c.addEventListener('mouseenter',hover); c.addEventListener('click',()=>{ beep(400,.08,'sawtooth',.08); document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show')); document.getElementById(c.dataset.panel).classList.add('show'); }); });
+  document.getElementById('mute').addEventListener('click',e=>{ musicOn=!musicOn; e.target.textContent=musicOn?'🔊 MUSIC: ON':'🔇 MUSIC: OFF'; });
+  document.body.addEventListener('click',()=>{ if(!musicTimer) startMusic(); },{once:true});
 </script>
 </body>
 </html>
